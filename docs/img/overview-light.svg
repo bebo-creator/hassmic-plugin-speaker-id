@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#59636e"/></marker></defs>
+<rect width="960" height="420" fill="#ffffff"/>
+<g fill="none" stroke="#1f2328" stroke-width="2.5"><circle cx="55" cy="150" r="16"/><path d="M28,210 q27,-40 54,0"/></g>
+<text x="55" y="240" text-anchor="middle" font-size="14" fill="#59636e">"Alexa,</text>
+<text x="55" y="258" text-anchor="middle" font-size="14" fill="#59636e">turn on the light"</text>
+<rect x="120" y="40" width="520" height="320" rx="18" fill="#e8f0fe" stroke="#4a76c8" stroke-width="2"/>
+<text x="140" y="70" font-size="18" font-weight="600" fill="#1f2328">On the Echo</text>
+<rect x="140" y="95" width="150" height="110" rx="10" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text x="215" y="130" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2328">hassmic</text>
+<text x="215" y="153" text-anchor="middle" font-size="13" fill="#59636e">wake word,</text>
+<text x="215" y="171" text-anchor="middle" font-size="13" fill="#59636e">the request</text>
+<text x="215" y="189" text-anchor="middle" font-size="13" fill="#59636e">as always</text>
+<line x1="88" y1="170" x2="138" y2="160" stroke="#59636e" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="320" y="95" width="300" height="245" rx="10" fill="#fff4e0" stroke="#d08a1e" stroke-width="2"/>
+<text x="340" y="123" font-size="16" font-weight="600" fill="#1f2328">Speaker ID</text>
+<text x="340" y="153" font-size="13.5" fill="#1f2328">1  silence cut off, up to 4 s of speech</text>
+<text x="340" y="175" font-size="13.5" fill="#1f2328">2  voice print: ECAPA-TDNN, 192 numbers</text>
+<text x="340" y="197" font-size="13.5" fill="#1f2328">3  likeness 0–100 with each voice</text>
+<text x="362" y="219" font-size="13.5" fill="#1f2328">(up to 8 samples each)</text>
+<text x="340" y="241" font-size="13.5" fill="#1f2328">4  the best one, if clear enough:</text>
+<text x="362" y="263" font-size="13.5" fill="#1f2328">named, and learned from</text>
+<text x="340" y="301" font-size="12.5" fill="#59636e">no audio kept · no network</text>
+<path d="M290,180 L318,180" stroke="#59636e" stroke-width="2" marker-end="url(#ar)"/>
+<text x="304" y="232" text-anchor="middle" font-size="12" fill="#59636e" transform="rotate(-90 304 232)">a copy</text>
+<rect x="690" y="40" width="250" height="320" rx="18" fill="#e6f4ea" stroke="#2f8a4a" stroke-width="2"/>
+<text x="710" y="70" font-size="18" font-weight="600" fill="#1f2328">Home Assistant</text>
+<path d="M215,205 L215,390 L815,390 L815,362" stroke="#59636e" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<text x="226" y="270" font-size="12.5" fill="#59636e">the request</text>
+<text x="226" y="286" font-size="12.5" fill="#59636e">to Assist,</text>
+<text x="226" y="302" font-size="12.5" fill="#59636e">untouched</text>
+<path d="M622,200 L688,200" stroke="#59636e" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="710" y="105" width="210" height="38" rx="8" fill="#f6f8fa" stroke="#d1d9e0"/>
+<circle cx="732" cy="124" r="8" fill="#2f8a4a"/>
+<text x="750" y="129" font-size="14.5" fill="#1f2328">Voice 1</text>
+<text x="905" y="129" text-anchor="end" font-size="13" font-weight="600" fill="#2f8a4a">on</text>
+<rect x="710" y="155" width="210" height="38" rx="8" fill="#f6f8fa" stroke="#d1d9e0"/>
+<circle cx="732" cy="174" r="8" fill="#c4ccd4"/>
+<text x="750" y="179" font-size="14.5" fill="#1f2328">Voice 2</text>
+<text x="905" y="179" text-anchor="end" font-size="13" font-weight="600" fill="#59636e">off</text>
+<rect x="710" y="205" width="210" height="38" rx="8" fill="#f6f8fa" stroke="#d1d9e0"/>
+<circle cx="732" cy="224" r="8" fill="#c4ccd4"/>
+<text x="750" y="229" font-size="14.5" fill="#1f2328">Voice 3</text>
+<text x="905" y="229" text-anchor="end" font-size="13" font-weight="600" fill="#59636e">off</text>
+<rect x="710" y="260" width="210" height="70" rx="8" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text x="722" y="284" font-size="14" fill="#1f2328">Statistics</text>
+<text x="722" y="304" font-size="12" fill="#59636e">12 requests · 11 known ·</text>
+<text x="722" y="320" font-size="12" fill="#59636e">last: Voice 1, likeness 74</text>
+</svg>

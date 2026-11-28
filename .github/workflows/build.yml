@@ -1,0 +1,89 @@
+# Every push and pull request: the program for the Echos (32-bit ARM, static musl) built twice in two folders, which
+# has to give the same bytes (the release job builds it a third time and has to get them again); the file rules
+# (plugcheck.py elf); the release's packing and its refusals, with a throwaway key (make release-test); and the plugin
+# itself, on the PC and as the ARM program under qemu, against a stand-in hassmic (tools/broker_test.py, LibriSpeech
+# voices in tests/data/): three voices learned with no enrolment, told apart, Forget, a restart, the stored voices of
+# every older version kept.  And sdk/ has to be hassmic's, at the commit sdk/VERSION names.
+# A tag v<version> releases: release.yml calls this first (workflow_call) and releases only once it passed.
+# Every action is pinned by its commit (the tag it was in a comment beside it): a tag moved in the action's own
+# repository changes nothing that runs here.  Raise them by hand.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  # hassmic's repository, for the check of sdk/ (the commit is sdk/VERSION's)
+  HASSMIC_REPO: Gamer92000/echo-dot-assist
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+      - name: The plugin's id
+        run: echo "ID=$(python3 -c 'import json; print(json.load(open("manifest.json"))["id"])')" >> "$GITHUB_ENV"
+      # zig as a Python wheel, by its SHA-256 (.github/zig.txt): one pinned download, the same compiler on every
+      # runner, the release job's too.  In an environment of its own, outside the tree (the runner's Python may refuse
+      # a plain pip install, and the second build copies the tree)
+      - name: Compiler
+        run: |
+          python3 -m venv "$RUNNER_TEMP/zig"
+          "$RUNNER_TEMP/zig/bin/pip" install --require-hashes -r .github/zig.txt
+          echo "PLUGIN_CC=$RUNNER_TEMP/zig/bin/python -m ziglang cc -target arm-linux-musleabihf -mcpu=cortex_a7" >> "$GITHUB_ENV"
+      # (make runs plugcheck.py elf on each program it builds: a program that breaks the rules a file shows fails here)
+      - name: Build, twice
+        run: |
+          make "build/$ID"
+          cp -r . ../again && make -C ../again clean "build/$ID"
+          sha256sum "build/$ID" | cut -d' ' -f1 > "build/$ID.sha256"
+          [ "$(sha256sum "../again/build/$ID" | cut -d' ' -f1)" = "$(cat "build/$ID.sha256")" ] ||
+              { echo "::error::the program is not the same when built again in another folder"; exit 1; }
+      # tools/release.sh as the release runs it, with a throwaway key: what a tag would release, and its refusals
+      - name: The release's packing
+        run: make release-test
+      # the plugin against a stand-in hassmic, on the PC and on ARM under qemu (numpy and qemu from Ubuntu's archive)
+      - name: Test
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends qemu-user python3-numpy
+          make test PY=/usr/bin/python3
+          ls -l "build/$ID"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
+        with:
+          name: program
+          path: |
+            build/${{ env.ID }}
+            build/${{ env.ID }}.sha256
+
+  sdk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          path: plugin
+      # the hassmic the SDK was taken from (tools/sync.sh writes its commit into sdk/VERSION): sdk/ is checked against
+      # that tree.  A commit hassmic's repository does not have on GitHub fails here, and so does an sdk/VERSION that
+      # names no commit
+      - name: Which hassmic
+        id: hassmic
+        run: |
+          c=$(sed -n 's/^hassmic \([0-9a-f]\{40\}\).*/\1/p' plugin/sdk/VERSION)
+          [[ $c =~ ^[0-9a-f]{40}$ ]] || { echo "::error::plugin/sdk/VERSION names no commit of hassmic (${c:-none}): run tools/sync.sh with a hassmic that is a git tree"; exit 1; }
+          echo "commit=$c" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          repository: ${{ env.HASSMIC_REPO }}
+          ref: ${{ steps.hassmic.outputs.commit }}
+          path: echo-dot-assist
+      - name: The SDK is that hassmic's
+        working-directory: plugin
+        run: tools/sync.sh --check ../echo-dot-assist
