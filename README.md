@@ -12,11 +12,6 @@ talks to the Echo as always, and the voices sort themselves out. It runs on the 
   <img alt="A request goes from the Echo to Home Assistant as always. hassmic hands Speaker ID a one-way copy of its audio. On the Echo, Speaker ID cuts the silence, makes a voice print with ECAPA-TDNN and compares it with up to 8 samples of each of three voices. Home Assistant gets Voice 1, 2 or 3 turned on, and the plugin's card shows the statistics." src="docs/img/overview-light.svg">
 </picture>
 
-> [!CAUTION]
-> **Vibecoded, unaudited, your risk.** Code and docs were written by an AI (Claude) in conversation with the author,
-> and tried on one Echo Dot 5. Telling voices apart is a guess, not a proof: a recording or a similar voice fools it.
-> **Never use it to unlock a door, disarm an alarm or anything else that needs to know who it really is.**
-
 ## What you get
 
 |                                              |                                                                        |
